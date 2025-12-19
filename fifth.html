@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday! 🎂🎉</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@300;400;600&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --birthday-yellow: #FFD700;
+            --birthday-pink: #FF69B4;
+            --birthday-purple: #9370DB;
+            --birthday-blue: #87CEEB;
+            --birthday-gold: #FFC107;
+            --text-dark: #333;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #ffe6f2 0%, #e6f7ff 100%);
+            color: var(--text-dark);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Background elements */
+        .bg-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floating-emoji {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.7;
+            animation: floatUp 15s infinite linear;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Main container */
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Section styling */
+        .section {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 50px 40px;
+            width: 90%;
+            max-width: 900px;
+            box-shadow: 
+                0 20px 40px rgba(255, 105, 180, 0.2),
+                0 10px 20px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            display: none;
+            animation: slideIn 0.8s ease-out;
+            position: relative;
+            overflow: hidden;
+            border: 5px solid var(--birthday-yellow);
+            margin-bottom: 30px;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(30px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Section indicator */
+        .section-indicator {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .indicator-dot {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background-color: var(--birthday-blue);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .indicator-dot.active {
+            background-color: var(--birthday-pink);
+            transform: scale(1.3);
+            box-shadow: 0 0 10px var(--birthday-pink);
+        }
+
+        .indicator-dot:hover {
+            transform: scale(1.2);
+        }
+
+        /* Typography */
+        .birthday-heading {
+            font-family: 'Pacifico', cursive;
+            font-size: 4rem;
+            color: var(--birthday-pink);
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            line-height: 1.2;
+        }
+
+        .sub-heading {
+            font-family: 'Comic Neue', cursive;
+            font-size: 2.5rem;
+            color: var(--birthday-purple);
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        .message-text {
+            font-size: 1.4rem;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            color: #555;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .highlight {
+            color: var(--birthday-pink);
+            font-weight: 600;
+        }
+
+        /* Button styles */
+        .birthday-btn {
+            background: linear-gradient(135deg, var(--birthday-pink), var(--birthday-purple));
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: all 0.4s ease;
+            font-weight: 600;
+            font-family: 'Comic Neue', cursive;
+            box-shadow: 0 10px 20px rgba(255, 105, 180, 0.3);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .birthday-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.7s ease;
+            z-index: -1;
+        }
+
+        .birthday-btn:hover::before {
+            left: 100%;
+        }
+
+        .birthday-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(255, 105, 180, 0.4);
+        }
+
+        .birthday-btn:active {
+            transform: translateY(-2px);
+        }
+
+        .btn-small {
+            padding: 12px 30px;
+            font-size: 1.1rem;
+        }
+
+        /* Balloon animation */
+        .balloon-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .balloon {
+            position: absolute;
+            bottom: -100px;
+            width: 60px;
+            height: 80px;
+            border-radius: 50%;
+            animation: balloonRise 20s infinite linear;
+        }
+
+        .balloon::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 40px;
+            background-color: rgba(0, 0, 0, 0.2);
+        }
+
+        @keyframes balloonRise {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(20deg);
+                opacity: 0;
+            }
+        }
+
+        /* Cake animation */
+        .cake-container {
+            margin: 40px 0;
+            position: relative;
+            height: 200px;
+        }
+
+        .cake {
+            position: relative;
+            width: 200px;
+            height: 120px;
+            margin: 0 auto;
+        }
+
+        .cake-layer {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 10px;
+        }
+
+        .layer-1 {
+            width: 200px;
+            height: 50px;
+            background: linear-gradient(to bottom, #f8c8dc, #f5a6c8);
+            bottom: 0;
+            z-index: 3;
+        }
+
+        .layer-2 {
+            width: 180px;
+            height: 40px;
+            background: linear-gradient(to bottom, #d4a5a5, #c98686);
+            bottom: 50px;
+            z-index: 2;
+        }
+
+        .layer-3 {
+            width: 160px;
+            height: 30px;
+            background: linear-gradient(to bottom, #a7d8de, #8bc9d0);
+            bottom: 90px;
+            z-index: 1;
+        }
+
+        .candle {
+            position: absolute;
+            bottom: 120px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 10px;
+            height: 30px;
+            background-color: var(--birthday-yellow);
+            border-radius: 5px;
+        }
+
+        .flame {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 15px;
+            height: 25px;
+            background: linear-gradient(to top, #ff9900, #ffcc00);
+            border-radius: 50% 50% 20% 20%;
+            animation: flicker 0.5s infinite alternate;
+        }
+
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1); }
+            100% { transform: translateX(-50%) scale(1.1); }
+        }
+
+        /* Wishes slider */
+        .wishes-slider {
+            position: relative;
+            margin: 40px 0;
+            min-height: 300px;
+            overflow: hidden;
+        }
+
+        .wish-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            border-top: 5px solid var(--birthday-yellow);
+            transition: transform 0.5s ease;
+            position: absolute;
+            width: 100%;
+            opacity: 0;
+            transform: translateX(100%);
+        }
+
+        .wish-card.active {
+            opacity: 1;
+            transform: translateX(0);
+            position: relative;
+        }
+
+        .wish-card.prev {
+            transform: translateX(-100%);
+            opacity: 0;
+        }
+
+        .wish-card.next {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+
+        .wish-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--birthday-pink);
+        }
+
+        .wish-text {
+            font-size: 1.4rem;
+            line-height: 1.8;
+            color: #555;
+            font-style: italic;
+        }
+
+        .slider-controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .slider-btn {
+            background-color: var(--birthday-blue);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .slider-btn:hover {
+            background-color: var(--birthday-purple);
+            transform: scale(1.1);
+        }
+
+        /* Video section */
+        .video-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin: 40px auto;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .video-placeholder {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, var(--birthday-blue), var(--birthday-purple));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        .video-icon {
+            font-size: 5rem;
+            margin-bottom: 20px;
+        }
+
+        .video-controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .video-btn {
+            background-color: var(--birthday-pink);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .video-btn:hover {
+            background-color: var(--birthday-purple);
+            transform: translateY(-3px);
+        }
+
+        /* Surprise message */
+        .surprise-text {
+            font-size: 2rem;
+            color: var(--birthday-purple);
+            margin: 40px 0;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .typing-animation {
+            overflow: hidden;
+            border-right: 3px solid var(--birthday-pink);
+            white-space: nowrap;
+            margin: 0 auto;
+            letter-spacing: 0.15em;
+            animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: var(--birthday-pink) }
+        }
+
+        /* Celebration confetti */
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+            overflow: hidden;
+            display: none;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: var(--birthday-pink);
+            top: -10px;
+            animation: confettiFall 5s linear forwards;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Music player */
+        .music-player {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: white;
+            border-radius: 50px;
+            padding: 15px 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 100;
+            border: 3px solid var(--birthday-yellow);
+        }
+
+        .music-control {
+            background: var(--birthday-pink);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .music-control:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+        }
+
+        .music-info {
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            min-width: 150px;
+        }
+
+        /* Responsive design */
+        @media (max-width: 992px) {
+            .birthday-heading {
+                font-size: 3.5rem;
+            }
+            
+            .sub-heading {
+                font-size: 2.2rem;
+            }
+            
+            .section {
+                padding: 40px 30px;
+            }
+            
+            .message-text, .wish-text {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .birthday-heading {
+                font-size: 3rem;
+            }
+            
+            .section {
+                padding: 30px 20px;
+                width: 95%;
+            }
+            
+            .main-container {
+                margin: 20px auto;
+            }
+            
+            .video-placeholder {
+                height: 300px;
+            }
+            
+            .music-player {
+                left: 50%;
+                transform: translateX(-50%);
+                width: 90%;
+                justify-content: center;
+            }
+            
+            .music-info {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .birthday-heading {
+                font-size: 2.5rem;
+            }
+            
+            .sub-heading {
+                font-size: 1.8rem;
+            }
+            
+            .message-text, .wish-text {
+                font-size: 1.1rem;
+            }
+            
+            .birthday-btn {
+                padding: 15px 35px;
+                font-size: 1.1rem;
+            }
+            
+            .surprise-text {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background elements -->
+    <div class="bg-elements" id="bg-elements"></div>
+    
+    <!-- Balloon animation -->
+    <div class="balloon-container" id="balloon-container"></div>
+    
+    <!-- Confetti container -->
+    <div class="confetti-container" id="confetti-container"></div>
+    
+    <!-- Section indicator -->
+    <div class="section-indicator" id="section-indicator">
+        <!-- Filled by JavaScript -->
+    </div>
+    
+    <!-- Main container -->
+    <div class="main-container">
+        <!-- Section 1: Welcome -->
+        <section class="section active" id="section1">
+            <h1 class="birthday-heading">🎉 Guess What Day It Is? 🎉</h1>
+            <p class="message-text">Something magical is about to happen! Are you ready for a special birthday surprise?</p>
+            <p class="message-text">Today is no ordinary day... it's a celebration of someone amazing!</p>
+            <button class="birthday-btn" id="startBtn">Start the Surprise 🎁</button>
+        </section>
+        
+        <!-- Section 2: Main Birthday Wish -->
+        <section class="section" id="section2">
+            <h1 class="birthday-heading" id="birthday-heading">Happy Birthday, [Name]! 🎂💖</h1>
+            <p class="sub-heading">Today is all about YOU!</p>
+            
+            <div class="cake-container">
+                <div class="cake">
+                    <div class="cake-layer layer-1"></div>
+                    <div class="cake-layer layer-2"></div>
+                    <div class="cake-layer layer-3"></div>
+                    <div class="candle">
+                        <div class="flame"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <p class="message-text">Wishing you the most incredible birthday filled with joy, laughter, and all your favorite things!</p>
+            <p class="message-text">May this year bring you endless happiness and dreams come true! ✨</p>
+            <button class="birthday-btn" id="nextToWishes">See Birthday Wishes 💌</button>
+        </section>
+        
+        <!-- Section 3: Wishes Slider -->
+        <section class="section" id="section3">
+            <h2 class="sub-heading">Birthday Wishes Just For You! 💖</h2>
+            <p class="message-text">Here are some special messages to make your day even brighter!</p>
+            
+            <div class="wishes-slider">
+                <div class="wish-card active" id="wish1">
+                    <div class="wish-icon">😄</div>
+                    <h3>Funny Birthday Wish</h3>
+                    <p class="wish-text" id="wish-text-1">You're not getting older, you're just leveling up! Happy birthday to someone who's aging like fine wine (or maybe like a banana - either way, you're sweet!).</p>
+                </div>
+                
+                <div class="wish-card" id="wish2">
+                    <div class="wish-icon">💖</div>
+                    <h3>Heartfelt Birthday Wish</h3>
+                    <p class="wish-text" id="wish-text-2">On your special day, I want you to know how much you mean to me. Your kindness, laughter, and beautiful soul make the world a better place. May this year bring you as much happiness as you bring to others.</p>
+                </div>
+                
+                <div class="wish-card" id="wish3">
+                    <div class="wish-icon">🤗</div>
+                    <h3>Best Friend Birthday Wish</h3>
+                    <p class="wish-text" id="wish-text-3">Happy birthday to my favorite person! From all our crazy adventures to our quiet moments, every memory with you is a treasure. Here's to more laughter, more memories, and more birthdays together!</p>
+                </div>
+            </div>
+            
+            <div class="slider-controls">
+                <button class="slider-btn" id="prevWish"><i class="fas fa-chevron-left"></i></button>
+                <div id="wish-counter">1/3</div>
+                <button class="slider-btn" id="nextWish"><i class="fas fa-chevron-right"></i></button>
+            </div>
+            
+            <button class="birthday-btn" id="nextToVideo">Next: Special Message 🎥</button>
+        </section>
+        
+        <!-- Section 4: Video Note -->
+        <section class="section" id="section4">
+            <h2 class="sub-heading">A Special Message Just For You 💕</h2>
+            <p class="message-text">This video contains a heartfelt birthday message made especially for you!</p>
+            
+            <div class="video-container">
+                <div class="video-placeholder" id="video-placeholder">
+                    <div class="video-icon">🎥</div>
+                    <h3 style="font-size: 1.8rem; margin-bottom: 10px;">Personal Birthday Message</h3>
+                    <p style="font-size: 1.2rem; text-align: center; max-width: 500px;">Click play to watch a special birthday video message created just for you!</p>
+                </div>
+            </div>
+            
+            <div class="video-controls">
+                <button class="video-btn" id="playVideoBtn">
+                    <i class="fas fa-play"></i> Play Message
+                </button>
+                <button class="video-btn" id="pauseVideoBtn">
+                    <i class="fas fa-pause"></i> Pause
+                </button>
+            </div>
+            
+            <p class="message-text">This message comes straight from the heart, just for your special day!</p>
+            <button class="birthday-btn" id="nextToSurprise">Next Surprise 🎁</button>
+        </section>
+        
+        <!-- Section 5: Surprise Message -->
+        <section class="section" id="section5">
+            <h2 class="sub-heading">A Little Secret Just For You... 🤫</h2>
+            <p class="message-text">Here's something I've been wanting to tell you...</p>
+            
+            <div class="surprise-text">
+                <div id="surprise-message" class="typing-animation"></div>
+            </div>
+            
+            <div style="margin: 40px 0;">
+                <div style="width: 200px; height: 200px; background: linear-gradient(135deg, var(--birthday-pink), var(--birthday-purple)); border-radius: 50%; margin: 0 auto; display: flex; align-items: center; justify-content: center; color: white; font-size: 4rem;">
+                    💝
+                </div>
+            </div>
+            
+            <button class="birthday-btn" id="nextToCelebration">Final Celebration 🎉</button>
+        </section>
+        
+        <!-- Section 6: Celebration -->
+        <section class="section" id="section6">
+            <h1 class="birthday-heading">Happy Birthday! 🎊</h1>
+            <p class="sub-heading">May All Your Dreams Come True! ✨</p>
+            
+            <div style="font-size: 5rem; margin: 30px 0; animation: bounce 1s infinite alternate;">
+                🎂🎈🎁
+            </div>
+            
+            <div class="message-text" style="font-size: 1.6rem; color: var(--birthday-purple);">
+                Wishing you a day filled with love, laughter, and everything that makes you smile!
+            </div>
+            
+            <div style="background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 105, 180, 0.1)); padding: 30px; border-radius: 20px; margin: 40px 0; border: 2px dashed var(--birthday-yellow);">
+                <p class="message-text">You deserve the absolute best today and every day. Thank you for being such an amazing person!</p>
+                <p class="message-text">Here's to another year of wonderful adventures and beautiful moments! 🥂</p>
+            </div>
+            
+            <div class="slider-controls">
+                <button class="birthday-btn" id="replayBtn">Replay the Surprise 🔁</button>
+                <button class="birthday-btn btn-small" id="moreConfettiBtn">More Confetti! 🎊</button>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Music player -->
+    <div class="music-player">
+        <div class="music-control" id="musicControl">
+            <i class="fas fa-play"></i>
+        </div>
+        <div class="music-info" id="musicInfo">
+            Click to play birthday music
+        </div>
+    </div>
+    
+    <!-- Birthday music -->
+    <audio id="birthday-music" loop preload="auto">
+        <source src="https://assets.mixkit.co/music/preview/mixkit-happy-birthday-to-you-443.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Configuration - Easy to customize!
+        const CONFIG = {
+            birthdayPersonName: "Alex", // Change this to the birthday person's name
+            birthdayWishes: [
+                "You're not getting older, you're just leveling up! Happy birthday to someone who's aging like fine wine (or maybe like a banana - either way, you're sweet!).",
+                "On your special day, I want you to know how much you mean to me. Your kindness, laughter, and beautiful soul make the world a better place. May this year bring you as much happiness as you bring to others.",
+                "Happy birthday to my favorite person! From all our crazy adventures to our quiet moments, every memory with you is a treasure. Here's to more laughter, more memories, and more birthdays together!",
+                "Another year older, another year more fabulous! May your birthday be as bright and wonderful as you are.",
+                "Wishing you a day that's as special and amazing as you are. Happy birthday to someone who deserves the world!"
+            ],
+            surpriseMessage: "You mean more to me than words can say. Your smile lights up my world, and your laughter is my favorite sound. On your birthday, I want you to know how incredibly special you are. Happy birthday, my dear friend! 💖",
+            enableMusic: true, // Set to false to disable music
+            autoPlayMusic: false // Set to true to auto-play music (may not work in all browsers)
+        };
+
+        // DOM Elements
+        const sections = document.querySelectorAll('.section');
+        const sectionIndicator = document.getElementById('section-indicator');
+        const bgElements = document.getElementById('bg-elements');
+        const balloonContainer = document.getElementById('balloon-container');
+        const confettiContainer = document.getElementById('confetti-container');
+        const birthdayHeading = document.getElementById('birthday-heading');
+        const wishTexts = [
+            document.getElementById('wish-text-1'),
+            document.getElementById('wish-text-2'),
+            document.getElementById('wish-text-3')
+        ];
+        const surpriseMessage = document.getElementById('surprise-message');
+        const musicControl = document.getElementById('musicControl');
+        const musicInfo = document.getElementById('musicInfo');
+        const birthdayMusic = document.getElementById('birthday-music');
+        
+        // State variables
+        let currentSection = 1;
+        let totalSections = 6;
+        let currentWish = 1;
+        let totalWishes = 3;
+        let musicPlaying = false;
+        let userInteracted = false;
+        
+        // Initialize the website
+        function init() {
+            createBackgroundElements();
+            createBalloons();
+            createSectionIndicators();
+            setupEventListeners();
+            updateContent();
+            
+            // Setup music
+            birthdayMusic.volume = 0.5;
+            birthdayMusic.load();
+            
+            // Show music instruction if enabled
+            if (CONFIG.enableMusic && CONFIG.autoPlayMusic) {
+                setTimeout(() => {
+                    if (!userInteracted) {
+                        musicInfo.textContent = "Click anywhere to enable music";
+                    }
+                }, 1000);
+            }
+        }
+        
+        // Create floating background elements
+        function createBackgroundElements() {
+            const emojis = ['🎂', '🎈', '🎁', '🎉', '✨', '💖', '🥳', '🎊'];
+            
+            for (let i = 0; i < 30; i++) {
+                const emoji = document.createElement('div');
+                emoji.className = 'floating-emoji';
+                emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                
+                // Random properties
+                const size = Math.random() * 30 + 20;
+                const left = Math.random() * 100;
+                const duration = Math.random() * 20 + 15;
+                const delay = Math.random() * 5;
+                const opacity = Math.random() * 0.5 + 0.3;
+                
+                emoji.style.fontSize = `${size}px`;
+                emoji.style.left = `${left}vw`;
+                emoji.style.animationDuration = `${duration}s`;
+                emoji.style.animationDelay = `${delay}s`;
+                emoji.style.opacity = opacity;
+                
+                bgElements.appendChild(emoji);
+            }
+        }
+        
+        // Create floating balloons
+        function createBalloons() {
+            const colors = ['#FF6B8B', '#FFD166', '#06D6A0', '#118AB2', '#EF476F', '#7209B7'];
+            
+            for (let i = 0; i < 15; i++) {
+                const balloon = document.createElement('div');
+                balloon.className = 'balloon';
+                
+                // Random properties
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const left = Math.random() * 100;
+                const delay = Math.random() * 5;
+                const duration = Math.random() * 15 + 15;
+                const size = Math.random() * 20 + 40;
+                
+                balloon.style.backgroundColor = color;
+                balloon.style.left = `${left}vw`;
+                balloon.style.animationDelay = `${delay}s`;
+                balloon.style.animationDuration = `${duration}s`;
+                balloon.style.width = `${size}px`;
+                balloon.style.height = `${size * 1.3}px`;
+                
+                balloonContainer.appendChild(balloon);
+            }
+        }
+        
+        // Create section indicators
+        function createSectionIndicators() {
+            for (let i = 1; i <= totalSections; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'indicator-dot';
+                if (i === 1) dot.classList.add('active');
+                dot.dataset.section = i;
+                
+                dot.addEventListener('click', () => {
+                    if (i <= currentSection) {
+                        goToSection(i);
+                    }
+                });
+                
+                sectionIndicator.appendChild(dot);
+            }
+        }
+        
+        // Setup event listeners
+        function setupEventListeners() {
+            // Navigation buttons
+            document.getElementById('startBtn').addEventListener('click', () => nextSection());
+            document.getElementById('nextToWishes').addEventListener('click', () => nextSection());
+            document.getElementById('nextToVideo').addEventListener('click', () => nextSection());
+            document.getElementById('nextToSurprise').addEventListener('click', () => nextSection());
+            document.getElementById('nextToCelebration').addEventListener('click', () => nextSection());
+            document.getElementById('replayBtn').addEventListener('click', () => goToSection(1));
+            document.getElementById('moreConfettiBtn').addEventListener('click', createConfetti);
+            
+            // Wishes slider controls
+            document.getElementById('prevWish').addEventListener('click', () => prevWish());
+            document.getElementById('nextWish').addEventListener('click', () => nextWish());
+            
+            // Video controls (placeholder - in real scenario would control actual video)
+            document.getElementById('playVideoBtn').addEventListener('click', () => {
+                alert("🎥 In a real website, this would play a personalized video message!\n\nFor now, imagine a heartfelt video wishing you the happiest birthday! 🎂");
+            });
+            
+            document.getElementById('pauseVideoBtn').addEventListener('click', () => {
+                alert("Video paused ⏸️");
+            });
+            
+            // Music controls
+            musicControl.addEventListener('click', toggleMusic);
+            
+            // Keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight' || e.key === ' ') {
+                    nextSection();
+                } else if (e.key === 'ArrowLeft') {
+                    prevSection();
+                } else if (e.key === 'm' || e.key === 'M') {
+                    toggleMusic();
+                }
+            });
+            
+            // User interaction for audio
+            document.addEventListener('click', () => {
+                userInteracted = true;
+            });
+        }
+        
+        // Update content with configuration
+        function updateContent() {
+            // Update birthday person's name
+            birthdayHeading.textContent = `Happy Birthday, ${CONFIG.birthdayPersonName}! 🎂💖`;
+            
+            // Update wishes
+            for (let i = 0; i < Math.min(3, CONFIG.birthdayWishes.length); i++) {
+                if (wishTexts[i]) {
+                    wishTexts[i].textContent = CONFIG.birthdayWishes[i];
+                }
+            }
+            
+            // Update surprise message with typing animation
+            surpriseMessage.textContent = CONFIG.surpriseMessage;
+            
+            // Reset typing animation
+            surpriseMessage.style.animation = 'none';
+            setTimeout(() => {
+                surpriseMessage.style.animation = 'typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite';
+            }, 10);
+        }
+        
+        // Navigate to next section
+        function nextSection() {
+            if (currentSection < totalSections) {
+                // Update section indicator
+                document.querySelectorAll('.indicator-dot').forEach((dot, index) => {
+                    if (index + 1 === currentSection) {
+                        dot.classList.remove('active');
+                    }
+                    if (index + 1 === currentSection + 1) {
+                        dot.classList.add('active');
+                    }
+                });
+                
+                // Hide current section
+                document.getElementById(`section${currentSection}`).classList.remove('active');
+                
+                // Go to next section
+                currentSection++;
+                
+                // Show next section
+                document.getElementById(`section${currentSection}`).classList.add('active');
+                
+                // Special effects for certain sections
+                if (currentSection === 2) {
+                    // Create more balloons for birthday section
+                    createMoreBalloons();
+                }
+                
+                if (currentSection === 6) {
+                    // Celebration - trigger confetti
+                    createConfetti();
+                    
+                    // Auto-play music if enabled
+                    if (CONFIG.enableMusic && !musicPlaying && userInteracted) {
+                        playMusic();
+                    }
+                }
+            }
+        }
+        
+        // Navigate to previous section
+        function prevSection() {
+            if (currentSection > 1) {
+                // Update section indicator
+                document.querySelectorAll('.indicator-dot').forEach((dot, index) => {
+                    if (index + 1 === currentSection) {
+                        dot.classList.remove('active');
+                    }
+                    if (index + 1 === currentSection - 1) {
+                        dot.classList.add('active');
+                    }
+                });
+                
+                // Hide current section
+                document.getElementById(`section${currentSection}`).classList.remove('active');
+                
+                // Go to previous section
+                currentSection--;
+                
+                // Show previous section
+                document.getElementById(`section${currentSection}`).classList.add('active');
+            }
+        }
+        
+        // Go to specific section
+        function goToSection(sectionNumber) {
+            if (sectionNumber >= 1 && sectionNumber <= totalSections && sectionNumber <= currentSection) {
+                // Remove active from all sections
+                sections.forEach(section => section.classList.remove('active'));
+                document.querySelectorAll('.indicator-dot').forEach(dot => {
+                    dot.classList.remove('active');
+                });
+                
+                // Go to specified section
+                currentSection = sectionNumber;
+                
+                // Show specified section
+                document.getElementById(`section${currentSection}`).classList.add('active');
+                
+                // Update section indicator
+                document.querySelectorAll('.indicator-dot').forEach((dot, index) => {
+                    if (index + 1 === currentSection) {
+                        dot.classList.add('active');
+                    }
+                });
+                
+                // Special effects for section 6
+                if (currentSection === 6) {
+                    createConfetti();
+                }
+            }
+        }
+        
+        // Navigate to next wish
+        function nextWish() {
+            if (currentWish < totalWishes) {
+                document.getElementById(`wish${currentWish}`).classList.remove('active');
+                document.getElementById(`wish${currentWish}`).classList.add('prev');
+                
+                currentWish++;
+                
+                document.getElementById(`wish${currentWish}`).classList.remove('next');
+                document.getElementById(`wish${currentWish}`).classList.add('active');
+                
+                updateWishCounter();
+            }
+        }
+        
+        // Navigate to previous wish
+        function prevWish() {
+            if (currentWish > 1) {
+                document.getElementById(`wish${currentWish}`).classList.remove('active');
+                document.getElementById(`wish${currentWish}`).classList.add('next');
+                
+                currentWish--;
+                
+                document.getElementById(`wish${currentWish}`).classList.remove('prev');
+                document.getElementById(`wish${currentWish}`).classList.add('active');
+                
+                updateWishCounter();
+            }
+        }
+        
+        // Update wish counter
+        function updateWishCounter() {
+            document.getElementById('wish-counter').textContent = `${currentWish}/${totalWishes}`;
+        }
+        
+        // Create more balloons
+        function createMoreBalloons() {
+            const colors = ['#FF6B8B', '#FFD166', '#06D6A0', '#118AB2', '#EF476F', '#7209B7'];
+            
+            for (let i = 0; i < 10; i++) {
+                const balloon = document.createElement('div');
+                balloon.className = 'balloon';
+                
+                // Random properties
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const left = Math.random() * 100;
+                const delay = Math.random() * 5;
+                const duration = Math.random() * 15 + 15;
+                const size = Math.random() * 20 + 40;
+                
+                balloon.style.backgroundColor = color;
+                balloon.style.left = `${left}vw`;
+                balloon.style.animationDelay = `${delay}s`;
+                balloon.style.animationDuration = `${duration}s`;
+                balloon.style.width = `${size}px`;
+                balloon.style.height = `${size * 1.3}px`;
+                
+                balloonContainer.appendChild(balloon);
+                
+                // Remove balloon after animation
+                setTimeout(() => {
+                    if (balloon.parentNode === balloonContainer) {
+                        balloonContainer.removeChild(balloon);
+                    }
+                }, (duration + delay) * 1000);
+            }
+        }
+        
+        // Create confetti
+        function createConfetti() {
+            confettiContainer.style.display = 'block';
+            confettiContainer.innerHTML = '';
+            
+            const confettiCount = 200;
+            const colors = ['#FF6B8B', '#FFD166', '#06D6A0', '#118AB2', '#EF476F', '#7209B7'];
+            const shapes = ['🎂', '🎈', '🎁', '🎉', '✨', '💖'];
+            
+            for (let i = 0; i < confettiCount; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                
+                // Random properties
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const size = Math.random() * 15 + 10;
+                const left = Math.random() * 100;
+                const duration = Math.random() * 3 + 2;
+                const delay = Math.random() * 2;
+                const shape = shapes[Math.floor(Math.random() * shapes.length)];
+                
+                // 50% chance to be emoji, 50% to be colored square
+                if (Math.random() > 0.5) {
+                    confetti.innerHTML = shape;
+                    confetti.style.fontSize = `${size}px`;
+                    confetti.style.backgroundColor = 'transparent';
+                    confetti.style.color = color;
+                } else {
+                    confetti.style.backgroundColor = color;
+                    confetti.style.width = `${size}px`;
+                    confetti.style.height = `${size}px`;
+                }
+                
+                confetti.style.left = `${left}vw`;
+                confetti.style.animationDuration = `${duration}s`;
+                confetti.style.animationDelay = `${delay}s`;
+                
+                confettiContainer.appendChild(confetti);
+                
+                // Remove confetti after animation
+                setTimeout(() => {
+                    if (confetti.parentNode === confettiContainer) {
+                        confettiContainer.removeChild(confetti);
+                    }
+                }, (duration + delay) * 1000);
+            }
+            
+            // Hide container after animation
+            setTimeout(() => {
+                if (confettiContainer.children.length === 0) {
+                    confettiContainer.style.display = 'none';
+                }
+            }, 5000);
+        }
+        
+        // Toggle music
+        function toggleMusic() {
+            if (!CONFIG.enableMusic) {
+                musicInfo.textContent = "Music disabled in settings";
+                return;
+            }
+            
+            if (musicPlaying) {
+                pauseMusic();
+            } else {
+                playMusic();
+            }
+        }
+        
+        // Play music
+        function playMusic() {
+            if (!CONFIG.enableMusic) return;
+            
+            birthdayMusic.currentTime = 0;
+            const playPromise = birthdayMusic.play();
+            
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    musicPlaying = true;
+                    musicControl.innerHTML = '<i class="fas fa-pause"></i>';
+                    musicInfo.textContent = "Playing: Happy Birthday!";
+                }).catch(error => {
+                    console.log("Music play failed:", error);
+                    musicInfo.textContent = "Click to play birthday music";
+                });
+            }
+        }
+        
+        // Pause music
+        function pauseMusic() {
+            birthdayMusic.pause();
+            musicPlaying = false;
+            musicControl.innerHTML = '<i class="fas fa-play"></i>';
+            musicInfo.textContent = "Music paused - Click to play";
+        }
+        
+        // Initialize when page loads
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
